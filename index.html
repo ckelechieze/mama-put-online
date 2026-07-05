@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MamaPutOnline - Authentic Nigerian Soups</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           GLOBAL RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #8B0000;        /* Dark Red for header */
+            --primary-red-hover: #6B0000;
+            --accent-gold: #FFD700;        /* Gold accent */
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --bg-cream: #FFF8F0;           /* Warm cream background */
+            --bg-white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            /* Padding top and bottom to account for sticky header and footer */
+            padding-top: 70px;
+            padding-bottom: 220px;
+        }
+
+        /* ============================================
+           HEADER SECTION - Sticky Dark Red Header
+           ============================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, #6B0000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .logo i {
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 8px 0;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Dropdown Menu for Soups */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg-white);
+            min-width: 180px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .dropdown:hover .dropdown-menu,
+        .dropdown.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            color: var(--text-dark);
+            padding: 12px 20px;
+            display: block;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--primary-red);
+            color: var(--text-light);
+            padding-left: 25px;
+        }
+
+        .dropdown-menu li:last-child a {
+            border-bottom: none;
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            padding: 8px 35px 8px 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            color: var(--text-light);
+            width: 220px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.2);
+            border-color: var(--accent-gold);
+            width: 260px;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ============================================
+           HERO SECTION - 30% Vertical, 100% Width
+           ============================================ */
+        .hero-section {
+            width: 100%;
+            min-height: 30vh;
+            display: flex;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            overflow: hidden;
+        }
+
+        .hero-image-side {
+            width: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-side:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .hero-text-side {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 60px;
+            color: var(--text-light);
+        }
+
+        .hero-text-side h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-text-side p {
+            font-size: 1.2rem;
+            color: #ddd;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--primary-red);
+            color: var(--text-light);
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        .hero-cta:hover {
+            background: var(--primary-red-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.5);
+        }
+
+        /* ============================================
+           MAIN SECTION - Sidebar + Product Grid
+           ============================================ */
+        .main-section {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            gap: 30px;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 90px; /* Below header */
+            height: fit-content;
+            background: var(--bg-white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar h3 {
+            font-size: 1.2rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .sidebar-list {
+            list-style: none;
+        }
+
+        .sidebar-list li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-list a {
+            display: block;
+            padding: 12px 15px;
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-list a:hover,
+        .sidebar-list a.active {
+            background: var(--primary-red);
+            color: var(--text-light);
+            transform: translateX(5px);
+        }
+
+        .sidebar-list a i {
+            margin-right: 10px;
+            color: var(--accent-gold);
+        }
+
+        /* Right Content Area */
+        .content-area {
+            flex: 1;
+        }
+
+        .category-section {
+            margin-bottom: 50px;
+            scroll-margin-top: 90px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-red);
+        }
+
+        .category-header h2 {
+            font-size: 1.8rem;
+            color: var(--primary-red);
+        }
+
+        .category-header .category-icon {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        /* Product Grid - 4 cards per row */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--bg-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-details {
+            padding: 18px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+
+        .product-price span {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #888;
+        }
+
+        .product-rating {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-red);
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .order-btn:hover {
+            background: var(--primary-red-hover);
+            transform: scale(1.02);
+        }
+
+        /* ============================================
+           FOOTER SECTION - Sticky Footer
+           ============================================ */
+        .footer {
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--text-light);
+            z-index: 1000;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .footer-brand p {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-contact {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-contact h4,
+        .footer-social h4 {
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .footer-contact p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-contact i {
+            color: var(--primary-red);
+            width: 20px;
+        }
+
+        .footer-social {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-red);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 1200px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-text-side h1 {
+                font-size: 2.5rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .main-section {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+                margin-bottom: 20px;
+            }
+            
+            .sidebar-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .sidebar-list li {
+                margin-bottom: 0;
+            }
+            
+            .sidebar-list a {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 20px;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--primary-red);
+                flex-direction: column;
+                padding: 30px;
+                transition: left 0.3s ease;
+                gap: 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu li {
+                width: 100%;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .nav-menu a {
+                padding: 15px 0;
+                font-size: 1.1rem;
+            }
+            
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: rgba(0,0,0,0.2);
+                margin-top: 0;
+                display: none;
+                border: none;
+            }
+            
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+            
+            .dropdown-menu a {
+                color: var(--text-light);
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .dropdown-menu a:hover {
+                background: rgba(255,255,255,0.1);
+                padding-left: 20px;
+            }
+            
+            .search-box {
+                display: none;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero-section {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .hero-image-side,
+            .hero-text-side {
+                width: 100%;
+            }
+            
+            .hero-image-side {
+                height: 250px;
+            }
+            
+            .hero-text-side {
+                padding: 30px;
+                text-align: center;
+            }
+            
+            .hero-text-side h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-text-side p {
+                font-size: 1rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            body {
+                padding-bottom: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text-side h1 {
+                font-size: 1.6rem;
+            }
+            
+            .category-header h2 {
+                font-size: 1.4rem;
+            }
+            
+            body {
+                padding-bottom: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         HEADER SECTION
+         Sticky dark red header with logo, nav, dropdown, search
+         ============================================ -->
+    <header class="header">
+        <!-- Logo -->
+        <a href="#" class="logo">
+            <i class="fas fa-utensils"></i>
+            MamaPutOnline
+        </a>
+
+        <!-- Navigation Menu -->
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+            
+            <!-- Dropdown Menu for Soups -->
+            <li class="dropdown" id="menuDropdown">
+                <a href="#" class="dropdown-toggle" onclick="toggleDropdown(event)">
+                    <i class="fas fa-bowl-food"></i> Menu <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="#egusi">Egusi Soup</a></li>
+                    <li><a href="#ewedu">Ewedu Soup</a></li>
+                    <li><a href="#ora">Ora Soup</a></li>
+                    <li><a href="#edikaikong">Edikaikong</a></li>
+                    <li><a href="#okazi">Okazi Soup</a></li>
+                    <li><a href="#ogbono">Ogbono Soup</a></li>
+                    <li><a href="#okro">Okro Soup</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" placeholder="Search for soups...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <div class="mobile-toggle" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HERO SECTION
+         30% vertical, 100% width, split into two
+         ============================================ -->
+    <section class="hero-section" id="home">
+        <!-- Left Side: Nigerian Soup Image -->
+        <div class="hero-image-side">
+            <img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/ba034520f749f27e9da9d360b71ac89bdc242d27.jpg" alt="Steaming Nigerian Egusi Soup with Fufu">
+            <div class="hero-image-overlay"></div>
+        </div>
+
+        <!-- Right Side: Bold Text & CTA -->
+        <div class="hero-text-side">
+            <h1>Eat and Lick Your Fingers</h1>
+            <p>Experience the authentic taste of Nigeria delivered straight to your doorstep. Our traditional soups are cooked with love, fresh ingredients, and generations of culinary heritage. Order now and savor every bite!</p>
+            <a href="#menu" class="hero-cta"><i class="fas fa-shopping-basket"></i> Order Now</a>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MAIN SECTION
+         Sidebar + 4 Rows of Product Cards (4 per row)
+         ============================================ -->
+    <section class="main-section" id="menu">
+        <!-- Left Sidebar: Category Navigation -->
+        <aside class="sidebar">
+            <h3><i class="fas fa-list"></i> Food Categories</h3>
+            <ul class="sidebar-list">
+                <li><a href="#egusi" class="active"><i class="fas fa-bowl-rice"></i> Egusi</a></li>
+                <li><a href="#ewedu"><i class="fas fa-leaf"></i> Ewedu</a></li>
+                <li><a href="#ora"><i class="fas fa-seedling"></i> Ora</a></li>
+                <li><a href="#edikaikong"><i class="fas fa-carrot"></i> Edikaikong</a></li>
+                <li><a href="#okazi"><i class="fas fa-mortar-pestle"></i> Okazi</a></li>
+                <li><a href="#ogbono"><i class="fas fa-pepper-hot"></i> Ogbono</a></li>
+                <li><a href="#okro"><i class="fas fa-utensil-spoon"></i> Okro</a></li>
+            </ul>
+        </aside>
+
+        <!-- Right Content: Product Grids -->
+        <div class="content-area">
+            
+            <!-- Row 1: Egusi -->
+            <div class="category-section" id="egusi">
+                <div class="category-header">
+                    <i class="fas fa-bowl-rice category-icon"></i>
+                    <h2>Native Soups</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="./images/Eba and Okro.webp" alt="Classic Egusi with Goat Meat">
+                            <span class="product-badge">BESTSELLER</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Eba and Okro</div>
+                            <div class="product-desc">Rich Okro soup with tender goat meat, stockfish, and spinach.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,500 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="./images/ewedu.webp" alt="Egusi with Pounded Yam">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ewedu Soup</div>
+                            <div class="product-desc">Creamy Ewedu soup served with smooth, fluffy pounded yam.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦4,200 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/0ac76dcadf8370852755365c586f0bf61cfdb5a7.jpg" alt="Seafood Egusi">
+                            <span class="product-badge">NEW</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Seafood Egusi Special</div>
+                            <div class="product-desc">Premium egusi loaded with prawns, crabs, and smoked fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦5,500 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/c13fad51004c75a33670ac4b66d9b73f4168d781.jpg" alt="Egusi with Eba">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Egusi & Eba Combo</div>
+                            <div class="product-desc">Traditional egusi soup paired with garri (eba) — a classic favorite.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,800 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.6</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Ewedu -->
+            <div class="category-section" id="ewedu">
+                <div class="category-header">
+                    <i class="fas fa-leaf category-icon"></i>
+                    <h2>Ewedu Soup</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/lowcarbafrica.com/e4199f631b1c5fd84b579f152699529d1ac68b14.jpg" alt="Plain Ewedu Soup">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Plain Ewedu</div>
+                            <div class="product-desc">Smooth jute leaf soup blended to perfection with iru (locust beans).</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦1,800 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.5</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/keeshaskitchen.com/475b7d70d5725deeef8baabeb8b71016757bc934.jpg" alt="Ewedu with Amala">
+                            <span class="product-badge">POPULAR</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ewedu & Amala</div>
+                            <div class="product-desc">The iconic Yoruba combo — ewedu soup with soft amala and gbegiri.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦2,500 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/cheflolaskitchen.com/4d7ef4acc705c68a9f2afe07ed7c23bf14c44a14.jpg" alt="Ewedu with Assorted Meat">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ewedu with Assorted</div>
+                            <div class="product-desc">Ewedu soup with assorted meat, ponmo, and smoked fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,200 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.chefspencil.com/54136a9d72206b48166a11deb21fe8477ca1437c.jpg" alt="Ewedu Full Platter">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ewedu Family Platter</div>
+                            <div class="product-desc">Large serving of ewedu with amala, gbegiri, and assorted proteins.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦6,000 <span>/ platter</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Ora -->
+            <div class="category-section" id="ora">
+                <div class="category-header">
+                    <i class="fas fa-seedling category-icon"></i>
+                    <h2>Ora Soup</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/proveg.org/a177e382d5e84a084017c6e78ecd00f67e919ffc.jpg" alt="Oha Soup Classic">
+                            <span class="product-badge">TRADITIONAL</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Classic Ora (Oha)</div>
+                            <div class="product-desc">Aromatic ora leaves cooked with cocoyam and traditional spices.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,800 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/0ac76dcadf8370852755365c586f0bf61cfdb5a7.jpg" alt="Ora with Fufu">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ora & Fufu</div>
+                            <div class="product-desc">Delicious ora soup served with smooth cassava fufu.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦4,000 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.6</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/eatwellabi.com/377f8e86e0d66c090fb4606314b347a78d0bb387.jpg" alt="Ora with Goat Meat">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ora with Goat Meat</div>
+                            <div class="product-desc">Rich ora soup with tender goat meat and smoked catfish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦4,500 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.seriouseats.com/c07161e8602c06ba96e35fec0a732d145dea5b75.JPG" alt="Ora Special">
+                            <span class="product-badge">CHEF'S CHOICE</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ora Special Bowl</div>
+                            <div class="product-desc">Premium ora with assorted meats, snails, and dried fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦5,500 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 4: Edikaikong -->
+            <div class="category-section" id="edikaikong">
+                <div class="category-header">
+                    <i class="fas fa-carrot category-icon"></i>
+                    <h2>Edikaikong</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/allnigerianfoods.com/2f08b6bb8b7ef81498071eb4eeebee60b6479443.jpg" alt="Edikaikong with Eba">
+                            <span class="product-badge">BESTSELLER</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Edikaikong & Eba</div>
+                            <div class="product-desc">Nutrient-rich waterleaf and pumpkin leaf soup with eba.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,500 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.foodnify.com/0553f0dde86c9f60e5496dea4be4e10251575f4e.jpg" alt="Plain Edikaikong">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Plain Edikaikong</div>
+                            <div class="product-desc">Traditional Calabar-style edikaikong with periwinkles and beef.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,200 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/ba034520f749f27e9da9d360b71ac89bdc242d27.jpg" alt="Edikaikong with Pounded Yam">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Edikaikong & Pounded Yam</div>
+                            <div class="product-desc">Hearty edikaikong paired with smooth pounded yam.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦4,000 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.6</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/joyfulcook.com/9d09333b18de0f1f77cbfefe249c0a34bb4fb005.jpeg" alt="Edikaikong Family Size">
+                            <span class="product-badge">FAMILY</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Edikaikong Family Pack</div>
+                            <div class="product-desc">Large family-sized edikaikong with assorted proteins and swallow.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦7,500 <span>/ pack</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 5: Okazi -->
+            <div class="category-section" id="okazi">
+                <div class="category-header">
+                    <i class="fas fa-mortar-pestle category-icon"></i>
+                    <h2>Okazi Soup</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/i0.wp.com/f9edf038d7633957939d97b9c7eed8bdb9db9f9b.jpg" alt="Okazi with Fufu">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Okazi & Fufu</div>
+                            <div class="product-desc">Thick okazi leaf soup with cocoyam paste and smoked fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,500 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/joyfulcook.com/9d09333b18de0f1f77cbfefe249c0a34bb4fb005.jpeg" alt="Okazi with Assorted">
+                            <span class="product-badge">POPULAR</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Okazi with Assorted</div>
+                            <div class="product-desc">Rich okazi soup loaded with beef, ponmo, and stockfish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦4,000 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/eatwellabi.com/377f8e86e0d66c090fb4606314b347a78d0bb387.jpg" alt="Okazi Special">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Okazi Special</div>
+                            <div class="product-desc">Premium okazi with goat meat, snails, and dried fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦5,000 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.6</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.seriouseats.com/c07161e8602c06ba96e35fec0a732d145dea5b75.JPG" alt="Okazi with Pounded Yam">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Okazi & Pounded Yam</div>
+                            <div class="product-desc">Thick okazi soup served with freshly pounded yam.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦4,200 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.5</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 6: Ogbono -->
+            <div class="category-section" id="ogbono">
+                <div class="category-header">
+                    <i class="fas fa-pepper-hot category-icon"></i>
+                    <h2>Ogbono Soup</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/rave-services.myflutterwave.com/0f920d2dbc2e3595d03b0041d8c51c485cfde6f3" alt="Ogbono with Fufu">
+                            <span class="product-badge">BESTSELLER</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ogbono & Fufu</div>
+                            <div class="product-desc">Draw soup made from wild mango seeds, served with fufu.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,200 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.9</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/static01.nyt.com/0ac76dcadf8370852755365c586f0bf61cfdb5a7.jpg" alt="Ogbono with Eba">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ogbono & Eba</div>
+                            <div class="product-desc">Classic ogbono draw soup with garri (eba) — a customer favorite.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,000 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/eatwellabi.com/377f8e86e0d66c090fb4606314b347a78d0bb387.jpg" alt="Ogbono with Assorted">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ogbono with Assorted</div>
+                            <div class="product-desc">Ogbono soup with beef, shaki, ponmo, and smoked fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦4,000 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.6</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.seriouseats.com/c07161e8602c06ba96e35fec0a732d145dea5b75.JPG" alt="Ogbono Family Pack">
+                            <span class="product-badge">FAMILY</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Ogbono Family Pack</div>
+                            <div class="product-desc">Large family-sized ogbono with assorted meats and swallow.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦7,000 <span>/ pack</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 7: Okro -->
+            <div class="category-section" id="okro">
+                <div class="category-header">
+                    <i class="fas fa-utensil-spoon category-icon"></i>
+                    <h2>Okro Soup</h2>
+                </div>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/sisijemimah.com/f9917640fadbf575644982ec6a55ebefa434c22f.jpg" alt="Okro with Fufu">
+                            <span class="product-badge">BESTSELLER</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Okro & Fufu</div>
+                            <div class="product-desc">Fresh okro soup with palm oil, iru, and smoked fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,000 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.8</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/eatwellabi.com/79e3c24e0b2c4bd22d9d294b5afc070ef8d70956.jpg" alt="Seafood Okro">
+                            <span class="product-badge">NEW</span>
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Seafood Okro</div>
+                            <div class="product-desc">Okro soup loaded with prawns, crabs, and fresh fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦4,500 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.7</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/allnigerianfoods.com/6887c84303dd960d8aedbf54e3a3b740de7850b7.jpg" alt="Okro with Eba">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Okro & Eba</div>
+                            <div class="product-desc">Traditional okro soup served with garri (eba).</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦2,800 <span>/ combo</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.6</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.mydiasporakitchen.com/cb7cb161b039ebd449e831902e27e1e6c4506df9.jpg" alt="Okro with Assorted">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name">Okro with Assorted</div>
+                            <div class="product-desc">Hearty okro with beef, ponmo, shaki, and dried fish.</div>
+                            <div class="product-meta">
+                                <div class="product-price">₦3,800 <span>/ bowl</span></div>
+                                <div class="product-rating"><i class="fas fa-star"></i> 4.5</div>
+                            </div>
+                            <button class="order-btn"><i class="fas fa-cart-plus"></i> Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER SECTION
+         Sticky footer with logo, address, contact, social icons
+         ============================================ -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <!-- Brand -->
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fas fa-utensils"></i>
+                    MamaPutOnline
+                </a>
+                <p>Bringing the rich, authentic flavors of Nigerian cuisine straight to your home. Every bowl is cooked with tradition, love, and the finest ingredients.</p>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 42 Adeniran Ogunsanya Street, Surulere, Lagos, Nigeria</p>
+                <p><i class="fas fa-phone"></i> +234 803 123 4567</p>
+                <p><i class="fas fa-phone"></i> +234 805 987 6543</p>
+                <p><i class="fas fa-envelope"></i> hello@mamaputonline.ng</p>
+            </div>
+
+            <!-- Social Media -->
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MamaPutOnline. All rights reserved. | Made with <i class="fas fa-heart" style="color: var(--primary-red);"></i> in Nigeria</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         Mobile menu toggle, dropdown, smooth scroll
+         ============================================ -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Dropdown Toggle for Mobile
+        function toggleDropdown(event) {
+            if (window.innerWidth <= 768) {
+                event.preventDefault();
+                const dropdown = event.target.closest('.dropdown');
+                dropdown.classList.toggle('active');
+            }
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    document.getElementById('navMenu').classList.remove('active');
+                }
+            });
+        });
+
+        // Active Sidebar Link Highlighting on Scroll
+        const sections = document.querySelectorAll('.category-section');
+        const sidebarLinks = document.querySelectorAll('.sidebar-list a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth Scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Order Button Alert (Demo)
+        document.querySelectorAll('.order-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const productName = this.closest('.product-card').querySelector('.product-name').textContent;
+                alert(`Thank you! "${productName}" has been added to your cart.`);
+            });
+        });
+    </script>
+
+</body>
+</html>

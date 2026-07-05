@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - MamaPutOnline | Founder & Head Chef</title>
+    <style>
+        /* ============================================
+           ATS-COMPLIANT RESUME STYLES
+           Clean, single-column, no tables, standard fonts
+           ============================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+            background: #f5f5f5;
+            color: #1a1a1a;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .resume-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px 60px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        .resume-header {
+            text-align: center;
+            border-bottom: 3px solid #8B0000;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .resume-header h1 {
+            font-size: 2.2rem;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .resume-header .job-title {
+            font-size: 1.2rem;
+            color: #8B0000;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Section Headings */
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #8B0000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Content */
+        .entry {
+            margin-bottom: 18px;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+
+        .entry-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #1a1a1a;
+        }
+
+        .entry-date {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .entry-subtitle {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .entry ul {
+            margin-left: 20px;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .entry ul li {
+            margin-bottom: 4px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 30px;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .skill-name { color: #333; }
+        .skill-level { color: #8B0000; font-weight: 600; }
+
+        /* Summary */
+        .summary {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        /* Print Styles */
+        @media print {
+            body { background: #fff; padding: 0; }
+            .resume-container {
+                box-shadow: none;
+                padding: 30px;
+                max-width: 100%;
+            }
+            .no-print { display: none; }
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #8B0000;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+        }
+        .back-btn:hover { background: #6B0000; }
+
+        @media (max-width: 600px) {
+            .resume-container { padding: 25px 20px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .entry-header { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+
+        <!-- Back to Site Button -->
+        <a href="index.html" class="back-btn no-print">&#8592; Back to MamaPutOnline</a>
+
+        <!-- ============================================
+             HEADER / CONTACT INFO
+             ============================================ -->
+        <header class="resume-header">
+            <h1>CHINWE OBI</h1>
+            <div class="job-title">Founder & Head Chef — MamaPutOnline</div>
+            <div class="contact-info">
+                <span>&#128205; 42 Adeniran Ogunsanya St, Surulere, Lagos</span>
+                <span>&#128222; +234 803 123 4567</span>
+                <span>&#9993; chinwe@mamaputonline.ng</span>
+                <span>&#127760; www.mamaputonline.ng</span>
+            </div>
+        </header>
+
+        <!-- ============================================
+             PROFESSIONAL SUMMARY
+             ============================================ -->
+        <section class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <p class="summary">
+                Passionate culinary entrepreneur with over 12 years of experience in traditional Nigerian cuisine. 
+                Founded MamaPutOnline to bring authentic, home-cooked Nigerian soups to busy professionals and 
+                families across Lagos. Expert in regional soup preparation including Egusi, Ewedu, Ora, Edikaikong, 
+                Okazi, Ogbono, and Okro. Committed to food safety, quality ingredients, and preserving Nigerian 
+                culinary heritage through modern food delivery services.
+            </p>
+        </section>
+
+        <!-- ============================================
+             WORK EXPERIENCE
+             ============================================ -->
+        <section class="section">
+            <h2 class="section-title">Work Experience</h2>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Founder & Head Chef</span>
+                    <span class="entry-date">January 2018 – Present</span>
+                </div>
+                <div class="entry-subtitle">MamaPutOnline, Lagos, Nigeria</div>
+                <ul>
+                    <li>Established and grew an online Nigerian food delivery business serving 500+ customers monthly</li>
+                    <li>Developed signature recipes for 7 traditional soup categories with consistent quality control</li>
+                    <li>Managed a team of 8 kitchen staff and 4 delivery personnel</li>
+                    <li>Implemented HACCP food safety standards, achieving 100% health inspection compliance</li>
+                    <li>Built e-commerce platform and digital marketing strategy increasing revenue by 300% in 3 years</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Senior Sous Chef</span>
+                    <span class="entry-date">March 2014 – December 2017</span>
+                </div>
+                <div class="entry-subtitle">Taste of Nigeria Restaurant, Victoria Island, Lagos</div>
+                <ul>
+                    <li>Prepared traditional Nigerian dishes for 200+ daily customers in a high-volume kitchen</li>
+                    <li>Trained and mentored 12 junior chefs in soup preparation and plating techniques</li>
+                    <li>Reduced food waste by 25% through improved inventory management and portion control</li>
+                    <li>Collaborated with management to design seasonal menus featuring regional specialties</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Line Cook</span>
+                    <span class="entry-date">June 2011 – February 2014</span>
+                </div>
+                <div class="entry-subtitle">African Pot Kitchen, Ikeja, Lagos</div>
+                <ul>
+                    <li>Prepared soups, stews, and swallows maintaining authentic flavors and presentation</li>
+                    <li>Maintained cleanliness and organization of kitchen stations per health department standards</li>
+                    <li>Assisted in menu development and recipe standardization for franchise expansion</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============================================
+             EDUCATION
+             ============================================ -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Higher National Diploma (HND) in Hospitality Management</span>
+                    <span class="entry-date">2008 – 2010</span>
+                </div>
+                <div class="entry-subtitle">Yaba College of Technology, Lagos, Nigeria</div>
+            </div>
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">National Diploma (ND) in Food Science and Technology</span>
+                    <span class="entry-date">2005 – 2007</span>
+                </div>
+                <div class="entry-subtitle">Yaba College of Technology, Lagos, Nigeria</div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             CERTIFICATIONS
+             ============================================ -->
+        <section class="section">
+            <h2 class="section-title">Certifications</h2>
+            <ul>
+                <li>Food Safety and Hygiene Certification — Lagos State Ministry of Health (2023)</li>
+                <li>HACCP Principles for Food Handlers — Nigerian Institute of Food Science and Technology (2021)</li>
+                <li>Digital Marketing for Small Businesses — Google Digital Skills for Africa (2019)</li>
+                <li>First Aid and Emergency Response — Red Cross Society of Nigeria (2017)</li>
+            </ul>
+        </section>
+
+        <!-- ============================================
+             SKILLS
+             ============================================ -->
+        <section class="section">
+            <h2 class="section-title">Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <span class="skill-name">Traditional Nigerian Cuisine</span>
+                    <span class="skill-level">Expert</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Food Safety & HACCP</span>
+                    <span class="skill-level">Expert</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Kitchen Management</span>
+                    <span class="skill-level">Advanced</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Menu Development</span>
+                    <span class="skill-level">Advanced</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">E-Commerce Operations</span>
+                    <span class="skill-level">Advanced</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Team Leadership</span>
+                    <span class="skill-level">Advanced</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Inventory Control</span>
+                    <span class="skill-level">Intermediate</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Digital Marketing</span>
+                    <span class="skill-level">Intermediate</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             LANGUAGES
+             ============================================ -->
+        <section class="section">
+            <h2 class="section-title">Languages</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <span class="skill-name">English</span>
+                    <span class="skill-level">Fluent</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Igbo</span>
+                    <span class="skill-level">Native</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Yoruba</span>
+                    <span class="skill-level">Conversational</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             REFERENCES
+             ============================================ -->
+        <section class="section">
+            <h2 class="section-title">References</h2>
+            <p class="summary">Available upon request.</p>
+        </section>
+
+    </div>
+
+</body>
+</html>
